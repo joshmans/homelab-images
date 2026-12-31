@@ -1,0 +1,26 @@
+/* Lenovo: ThinkSystem 13 x 10 / 16 x 12 mm, ThinkServer 14 x 5 / 20 x 6 mm, EDSFF 5 x 15 mm */
+div.lenovo {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  margin: 0.1cm 0;
+  background: #000;
+  color: #fff;
+  text-align: center;
+  font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  white-space: nowrap;
+  line-height: 1.15;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+div.lenovo.system.SFF { width: 1.3cm; height: 1cm; font-size: 7px; }
+div.lenovo.system.LFF { width: 1.6cm; height: 1.2cm; font-size: 8px; }
+div.lenovo.system .main { font-weight: bold; font-size: 1.3em; }
+div.lenovo.system .fru { font-size: 0.85em; }
+div.lenovo.server { font-weight: bold; }
+div.lenovo.server.SFF { width: 1.4cm; height: 0.5cm; font-size: 7px; }
+div.lenovo.server.LFF { width: 2cm; height: 0.6cm; font-size: 8px; }
+div.lenovo.edsff { width: 0.5cm; height: 1.5cm; font-size: 7px; font-weight: bold; align-items: center; }
+div.lenovo.edsff > div { writing-mode: vertical-rl; }

@@ -1,0 +1,18 @@
+{
+  "title": "UPS status",
+  "refreshSeconds": 10,
+  "theme": "auto",
+  "defaultView": "dashboard",
+  "temperatureUnit": "F",
+  "meters": [
+    { "key": "TIMELEFT", "label": "Runtime left", "unit": "min", "warnBelow": 10 },
+    { "key": "BCHARGE", "label": "Battery charge", "unit": "%", "max": 100, "warnBelow": 50 },
+    { "key": "LOADPCT", "label": "Load", "unit": "%", "max": 100, "warnAbove": 80 }
+  ],
+  "details": [
+    { "key": "LINEV", "label": "Utility voltage", "unit": "VAC" },
+    { "key": "MODEL", "label": "Model" },
+    { "key": "SERIALNO", "label": "Serial number" },
+    { "key": "ITEMP", "label": "Temperature" }
+  ]
+}

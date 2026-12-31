@@ -1,0 +1,20 @@
+/* Supermicro label kit sizes: 3.5" 24.5 x 4.5 mm (split), 2.5" and small latch 15 x 3.8 mm */
+div.smKit {
+  display: inline-flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  overflow: hidden;
+  margin: 0.1cm 0;
+  background: #E0E0E0;
+  color: #000;
+  font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  font-weight: bold;
+  text-align: center;
+  white-space: nowrap;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+div.smKit > div { flex: 1; display: flex; align-items: center; justify-content: center; }
+div.smKit.LFF { width: 2.45cm; height: 0.45cm; font-size: 9px; }
+div.smKit.LFF > div + div { border-left: 1px solid #000; }
+div.smKit.slim { width: 1.5cm; height: 0.38cm; font-size: 7px; }

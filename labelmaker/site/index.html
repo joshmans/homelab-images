@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Homelab caddy label maker</title>
+  <!-- 
+  Originally created by /u/tollsjo for the /r/homelab community in December 2016
+  License: Creative Commons CC BY-SA 4.0
+-->
+<link rel="stylesheet" href="css/configurator.min.css">
+<link rel="stylesheet" href="css/hpLabel.min.css">
+<link rel="stylesheet" href="css/hpLabelGen8.min.css">
+<link rel="stylesheet" href="css/dellLabel.min.css">
+<link rel="stylesheet" href="css/smLabel.min.css">
+<link rel="stylesheet" href="css/hpLabelGen10.css">
+<link rel="stylesheet" href="css/dellLabelNew.css">
+<link rel="stylesheet" href="css/smLabelKit.css">
+<link rel="stylesheet" href="css/lenovoLabel.css">
+<link rel="stylesheet" href="css/font-awesome.min.css">
+<link rel="stylesheet" href="vendor/bootstrap.min.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="icon" href="reddit_snoo.png">
+
+</head>
+<body>
+
+<header id="topContainer">
+  <div class="page">
+    <img src="reddit_snoo.png" alt="" width="40" height="40">
+    <h1>Homelab caddy label maker</h1>
+  </div>
+</header>
+
+<main class="page">
+  <div id="instruction">
+    <p>Make labels for HP, Dell, Supermicro and Lenovo drive caddies. Print at 100% scale, with <b>Background graphics</b> turned on in the print dialog.</p>
+  </div>
+
+  <div id="mainContainer">
+    <div class="toolbar">
+      <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#vendorPicker" id="btnStartConfigurator">Add labels</button>
+      <button type="button" class="btn btn-secondary" id="btnPrintPage" disabled>Print</button>
+      <button type="button" class="btn btn-link" id="btnRestartApp" disabled>Clear sheet</button>
+      <span class="hint" id="toolbarHint">Add a label to enable printing.</span>
+    </div>
+
+    <div id="printOutContainer">
+      <h2>Your sheet</h2>
+      <table id="printOutTable"><tbody></tbody></table>
+    </div>
+
+    <div id="exampleContainer">
+      <h2>Examples</h2>
+      <table id="exampleTable"><tbody></tbody></table>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="page">
+    <p>Rebuilt and maintained by <a href="https://github.com/joshmans/homelab-images">joshmans</a>, 2026.<br>
+    Based on the label maker created by <a href="https://www.reddit.com/user/tollsjo">/u/tollsjo</a> for <a href="https://www.reddit.com/r/homelab/">/r/homelab</a> (December 2016) and packaged by <a href="https://github.com/DavidSpek/homelablabelmaker">DavidSpek</a>. Licensed <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+    <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/"><img alt="Creative Commons BY-SA license" src="vendor/cc-by-sa.png" width="88" height="31"></a>
+  </div>
+</footer>
+
+<!-- Modal -->
+<div class="modal fade" id="vendorPicker" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+        <h3 id="myModalLabel">Which drive caddies?</h3>
+      </div>
+      <div class="modal-body">
+        
+        <table id="vendors">
+          <tbody>
+            <tr>
+              <td><button type="button" class="vendor"><img id="hp" src="img/hpe.jpg" alt="HP / HPE"></button></td>
+              <td><button type="button" class="vendor"><img id="dell" src="img/dell.png" alt="Dell"></button></td>
+              <td><button type="button" class="vendor"><img id="sm" src="img/sm.jpg" alt="Supermicro"></button></td>
+              <td><button type="button" class="vendor"><img id="lenovo" src="img/lenovo.svg" alt="Lenovo"></button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="configuratorMain" tabindex="-1" role="dialog" aria-labelledby="gridModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+        <h3 id="gridModalLabel">Describe the drive</h3>
+      </div>
+      <div class="modal-body">
+        <div class="container-fluid configMainRow">
+          <div class="row">
+            <div class="col-md-4">
+              <span class="field-name">Form factor</span>
+              <div id='formFactor' class="btn-group" data-toggle="buttons">
+                <label for="SFF" class="btn btn-secondary btn-sm active">
+                  <input type="radio" name="formFactor" id="SFF" autocomplete="off" checked/>2.5" (SFF)
+                </label>
+                <label for="LFF" class="btn btn-secondary btn-sm">
+                  <input type="radio" name="formFactor" id="LFF"/>3.5" (LFF)
+                </label>
+                <label for="E3S" class="btn btn-secondary btn-sm disabled" style="pointer-events: none;">
+                  <input type="radio" name="formFactor" id="E3S" disabled/>E3.S
+                </label>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <span class="field-name">HP generation</span>
+              <div id='gen' class="btn-group" data-toggle="buttons">
+                <label for="gen5" class="btn btn-secondary btn-sm active">
+                  <input type="radio" name="gen" id="gen5" autocomplete="off" checked/>5/6/7
+                </label>
+                <label for="gen8" class="btn btn-secondary btn-sm">
+                  <input type="radio" name="gen" id="gen8"/>8/9
+                </label>
+                <label for="gen10" class="btn btn-secondary btn-sm">
+                  <input type="radio" name="gen" id="gen10"/>10/10+
+                </label>
+                <label for="gen11" class="btn btn-secondary btn-sm">
+                  <input type="radio" name="gen" id="gen11"/>11
+                </label>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <span class="field-name">Ports</span>
+              <div id='interfaceType' class="btn-group" data-toggle="buttons">
+                <label for="dualPort" class="btn btn-secondary btn-sm">
+                  <input type="radio" name="interfaceType" id="dualPort">Dual Port
+                </label>
+                <label for="singlePort" class="btn btn-secondary btn-sm active">
+                  <input type="radio" name="interfaceType" id="singlePort" checked>Single Port
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="row" id="dellGenGroup" style="display: none;">
+            <div class="col-md-12">
+              <span class="field-name">Dell generation and label</span>
+              <div id='dellGen' class="btn-group" data-toggle="buttons">
+                <label for="dellClassic" class="btn btn-secondary btn-sm active">
+                  <input type="radio" name="dellGen" id="dellClassic" checked>11-14 (original)
+                </label>
+                <label for="dellSquare" class="btn btn-secondary btn-sm">
+                  <input type="radio" name="dellGen" id="dellSquare">11-13, 10 mm square
+                </label>
+                <label for="dellStrip" class="btn btn-secondary btn-sm">
+                  <input type="radio" name="dellGen" id="dellStrip">14-17, strip
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="row" id="smGenGroup" style="display: none;">
+            <div class="col-md-12">
+              <span class="field-name">Supermicro tray and label</span>
+              <div id='smGen' class="btn-group" data-toggle="buttons">
+                <label for="smClassic" class="btn btn-secondary btn-sm active">
+                  <input type="radio" name="smGen" id="smClassic" checked>Original
+                </label>
+                <label for="smKit" class="btn btn-secondary btn-sm">
+                  <input type="radio" name="smGen" id="smKit">Kit size
+                </label>
+                <label for="smSmall" class="btn btn-secondary btn-sm">
+                  <input type="radio" name="smGen" id="smSmall">Gen 6.5/8 small latch
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="row" id="lnGenGroup" style="display: none;">
+            <div class="col-md-12">
+              <span class="field-name">Lenovo tray</span>
+              <div id='lnGen' class="btn-group" data-toggle="buttons">
+                <label for="lnSystem" class="btn btn-secondary btn-sm active">
+                  <input type="radio" name="lnGen" id="lnSystem" checked>ThinkSystem / System x
+                </label>
+                <label for="lnServer" class="btn btn-secondary btn-sm">
+                  <input type="radio" name="lnGen" id="lnServer">ThinkServer
+                </label>
+                <label for="lnEdsff" class="btn btn-secondary btn-sm">
+                  <input type="radio" name="lnGen" id="lnEdsff">E1.S / E3.S
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6">
+              <span class="field-name">Interface speed</span>
+              <div id='interfaceSpeed' class="btn-group" data-toggle="buttons">
+                <label for="SATA1" role='button' class="btn btn-secondary btn-sm">
+                  <input type="radio" name="interfaceSpeed" id="SATA1">1.5 Gb
+                </label>
+                <label for="SATA2/SAS" class="btn btn-secondary btn-sm">
+                  <input type="radio" name="interfaceSpeed" id="SATA2/SAS">3 Gb
+                </label>
+                <label for="SATA3/SAS2" class="btn btn-secondary btn-sm active">
+                  <input type="radio" name="interfaceSpeed" id="SATA3/SAS2" checked>6 Gb
+                </label>
+                <label for="SAS3" class="btn btn-secondary btn-sm disabled" style="pointer-events: none;">
+                  <input type="radio" name="interfaceSpeed" id="SAS3">12 Gb
+                </label>
+                <label for="SAS4" class="btn btn-secondary btn-sm disabled" style="pointer-events: none;">
+                  <input type="radio" name="interfaceSpeed" id="SAS4">22.5 Gb
+                </label>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <span class="field-name">Disk speed</span>
+              <div id='diskSpeed' class="btn-group" data-toggle="buttons">          
+                <label for="5.4K" class="btn btn-secondary btn-sm">
+                  <input type="radio" name="diskSpeed" id="5.4K">5.4K
+                </label>
+                <label for="7.2K" class="btn btn-secondary btn-sm active">
+                  <input type="radio" name="diskSpeed" id="7.2K" checked>7.2K
+                </label>
+                <label for="10K" class="btn btn-secondary btn-sm">
+                  <input type="radio" name="diskSpeed" id="10K">10K
+                </label>
+                <label for="15K" class="btn btn-secondary btn-sm">
+                  <input type="radio" name="diskSpeed" id="15K">15K
+                </label>
+				<label for="SSD" class="btn btn-secondary btn-sm">
+                  <input type="radio" name="diskSpeed" id="SSD">SSD
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-12">
+              <span class="field-name">Disk type</span>
+              <div id='diskType' class="btn-group" data-toggle="buttons">
+                <label for="SAS" class="btn btn-secondary btn-sm">
+                  <input type="radio" name="diskType" id="SAS">SAS
+                </label>
+                <label for="NVMe" class="btn btn-secondary btn-sm disabled" style="pointer-events: none;">
+                  <input type="radio" name="diskType" id="NVMe" disabled>NVMe
+                </label>
+                <label for="SATA" class="btn btn-secondary btn-sm active">
+                  <input type="radio" name="diskType" id="SATA" checked>SATA
+                </label>
+                <label for="SSD" class="btn btn-secondary btn-sm">
+                  <input type="radio" name="diskType" id="SSD">SSD
+                </label>
+                <label for="SASMDL" class="btn btn-secondary btn-sm">
+                  <input type="radio" name="diskType" id="SASMDL">SAS MDL
+                </label>
+                <label for="SATAMDL" class="btn btn-secondary btn-sm">
+                  <input type="radio" name="diskType" id="SATAMDL">SATA MDL
+                </label>
+                <label for="FC" class="btn btn-secondary btn-sm">
+                  <input type="radio" name="diskType" id="FC">Fibre Channel
+                </label>
+                <label for="SSNW" class="btn btn-secondary btn-sm">
+                  <input type="radio" name="diskType" id="SSNW">SSD SSNW
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-12">
+              <form data-toggle="validator" class="form-inline">
+                <div class="form-group has-feedback">
+                  <label for="capacity" class="field-name">Capacity</label>
+                  <div class="input-group">
+                    <input class="form-control" type="text" pattern="^[0-9\.]{1,5} .?B$" maxlength="8" placeholder="1 TB" id="capacity" aria-describedby="capacityHint" required>
+                  </div>
+                  <span class="hint" id="capacityHint">Number, space, unit: 500 GB</span>
+                </div>
+                <div class="form-group has-feedback">
+                  <label for="serial" class="field-name">Serial or part number</label>
+                  <div class="input-group">
+                    <input class="form-control" type="text" pattern="^[_\s\-A-z0-9]{1,}$" maxlength="18" placeholder="SPARE 123456-789" id="serial" required>
+                  </div>
+                </div>
+                <div class="form-group has-feedback">
+                  <label for="multiplier" class="field-name">How many labels</label>
+                  <div class="input-group">
+                    <input class="form-control" type="text" pattern="^[0-9]{1,5}$" maxlength="5" placeholder="1" inputmode="numeric" id="multiplier">
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-12">
+              <div>
+                <label id="addMoreContainer"><input id="addMore" type="checkbox"> Keep this open after adding</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div> 
+      <div class="modal-footer">
+        <button type="button" id='addNewDisk' class="btn btn-primary">Add to sheet</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="vendor/jquery-1.12.4.js"></script>
+<script src="vendor/tether.min.js"></script>
+<script src="vendor/bootstrap.min.js"></script>
+<script src="vendor/validator.js"></script>
+<script src="js/configurator.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

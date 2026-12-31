@@ -1,0 +1,36 @@
+/* HP flat strip labels.
+   Gen10/10+: SFF 24 x 7.5 mm, LFF 31 x 9 mm
+   Gen11:     SFF 22 x 7 mm, LFF 45 x 10 mm, E3.S 18 x 5 mm */
+div.hpGen10, div.hpGen11 {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 0 1px;
+  margin: 0.1cm 0;
+  background: #000;
+  color: #fff;
+  text-align: center;
+  font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  white-space: nowrap;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+div.hpGen10.SFF { width: 2.4cm; height: 0.75cm; }
+div.hpGen10.LFF { width: 3.1cm; height: 0.9cm; }
+div.hpGen10 .main, div.hpGen11 .main { font-weight: bold; line-height: 1.2; }
+div.hpGen10 .serial, div.hpGen11 .serial { line-height: 1.2; }
+div.hpGen10.SFF .main { font-size: 9px; }
+div.hpGen10.SFF .serial { font-size: 7px; }
+div.hpGen10.LFF .main { font-size: 11px; }
+div.hpGen10.LFF .serial { font-size: 8px; }
+div.hpGen11.SFF { width: 2.2cm; height: 0.7cm; }
+div.hpGen11.LFF { width: 4.5cm; height: 1cm; }
+div.hpGen11.E3S { width: 1.8cm; height: 0.5cm; }
+div.hpGen11.SFF .main { font-size: 8px; }
+div.hpGen11.SFF .serial { font-size: 6px; }
+div.hpGen11.LFF .main { font-size: 13px; }
+div.hpGen11.LFF .serial { font-size: 9px; }
+div.hpGen11.E3S .main { font-size: 6px; line-height: 1.15; }
+div.hpGen11.E3S .serial { font-size: 5px; line-height: 1.15; }

@@ -1,0 +1,24 @@
+/* Dell latch stickers, same size on 2.5" and 3.5" trays.
+   14G-17G strip: 21 x 7.5 mm. 11G-13G square: 10 x 10 mm. */
+div.dellStrip, div.dellSquare {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  margin: 0.1cm 0;
+  background: #000;
+  color: #fff;
+  text-align: center;
+  font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  white-space: nowrap;
+  line-height: 1.15;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+div.dellStrip { width: 2.1cm; height: 0.75cm; }
+div.dellSquare { width: 1cm; height: 1cm; }
+div.dellStrip .main { font-size: 11px; font-weight: bold; }
+div.dellStrip .sub { font-size: 8px; }
+div.dellSquare .main { font-size: 8px; font-weight: bold; }
+div.dellSquare .sub { font-size: 7px; }
